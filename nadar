@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 APP=nadar
-VERSION=0.6.0
+VERSION=0.6.1
 
 # Report the version without reading config or invoking monitoring tools.
 case ${1:-} in
@@ -66,6 +66,12 @@ load_config() {
         REMOTE_POKE_PORT) REMOTE_POKE_PORT=$value ;;
         REMOTE_SSH_HOST) REMOTE_SSH_HOST=$value ;;
         REMOTE_SCAN_TARGET) REMOTE_SCAN_TARGET=$value ;;
+        REMOTE_WATCH_PORTS)
+          # Configurations shared with Linux Essentials may include this key.
+          if [[ -n $value ]]; then
+            printf '%s\n' 'NADAR: REMOTE_WATCH_PORTS is inactive in this build. Keeping the setting for compatible versions.' >&2
+          fi
+          ;;
         *) printf 'NADAR: unknown setting %s\n' "$key" >&2; return 2 ;;
       esac
     done < "$CONFIG_FILE"
